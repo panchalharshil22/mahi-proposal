@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Marry Me? - [Your Name]</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff69b4, #ffb6c1, #ffe4e1);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .buttons {
+            margin: 30px 0;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 25px;
+            margin: 0 10px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        button:focus {
+            outline: 2px solid #333;
+        }
+
+        #response {
+            margin-top: 20px;
+            font-size: 20px;
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 24px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        form {
+            display: none;
+            margin-top: 20px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="submit"] {
+            background: #2196F3;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="container">
+        <h1>Dear Mahi panchal,</h1>
+        <p>From the day we met, you've filled my world with joy and love. [Add a personal memory, e.g., 'Remember our
+            trip to the beach?']. You're my everything—my best friend, my partner, my soulmate. I can't wait to spend
+            forever with you.</p>
+
+        <img src="hm.png" alt="A photo of us together" />
+        <!-- Replace with your image URL -->
+
+        <p>So,Mahi panchal, will you marry me and make our story even more beautiful?</p>
+
+        <div class="buttons">
+            <button onclick="respond('yes')">Yes! 💍</button>
+            <button onclick="respond('no')">No</button>
+        </div>
+
+        <div id="response"></div>
+
+        <form id="replyForm">
+            <label for="message">Leave a message for me:</label>
+            <textarea id="message" rows="4" placeholder="Your thoughts..."></textarea>
+            <input type="submit" value="Send" onclick="sendMessage(event)">
+        </form>
+    </div>
+
+    <script>
+        // Generate floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        function respond(answer) {
+            const responseDiv = document.getElementById('response');
+            const form = document.getElementById('replyForm');
+            if (answer === 'yes') {
+                responseDiv.innerHTML = '<p>🎉 Oh my god, yes! I love you endlessly! Let\'s celebrate! 💕</p>';
+                // Simple confetti effect (you can replace with a library like canvas-confetti)
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'absolute';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.background = ['red', 'blue', 'green', 'yellow'][Math.floor(Math.random() * 4)];
+                    confetti.style.animation = 'float 3s linear';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }
+                form.style.display = 'block';
+            } else {
+                responseDiv.innerHTML = '<p>😔 I understand. But know that my love for you is forever. Let\'s talk about it.</p>';
+                form.style.display = 'block';
+            }
+            responseDiv.style.display = 'block';
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            const message = document.getElementById('message').value;
+            if (message.trim()) {
+                alert('Message sent! (In a real site, this would email you or save to a database.)');
+                // In production, integrate with a backend like EmailJS or Netlify Forms
+            } else {
+                alert('Please enter a message.');
+            }
+        }
+    </script>
+</body>
+
+</html>
